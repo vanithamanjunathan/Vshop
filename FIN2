@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>🚑 Smart Ambulance Route Optimizer</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #eef;
+      }
+
+      h2 {
+        color: red;
+      }
+
+      select,
+      button {
+        padding: 10px;
+        margin: 10px;
+        width: 250px;
+      }
+
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+        color: green;
+      }
+
+      .signal {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: red;
+        display: inline-block;
+        margin: 5px;
+      }
+
+      .green {
+        background-color: green;
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .diagram {
+        margin-top: 20px;
+        font-size: 20px;
+        color: blue;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>🚑 Emergency Ambulance Route Optimizer</h2>
+
+    <select id="source">
+      <option value="">Select Source</option>
+      <option value="Bus Stand">Bus Stand</option>
+      <option value="Home">Home</option>
+      <option value="College">College</option>
+    </select>
+
+    <br />
+
+    <button onclick="findRoute()">Start Ambulance</button>
+
+    <div id="result"></div>
+    <div class="diagram" id="diagram"></div>
+
+    <h3>🚦 Traffic Signals</h3>
+    <div>
+      <div class="signal" id="s1"></div>
+      <div class="signal" id="s2"></div>
+      <div class="signal" id="s3"></div>
+    </div>
+
+    <script>
+      let distance = 0;
+      let interval;
+      let signalActivated = false;
+      let isStopped = false;
+      let signalPassed = false;
+
+      function findRoute() {
+        let source = document.getElementById("source").value;
+
+        if (source === "") {
+          alert("Please select source!");
+          return;
+        }
+
+        let routes = [];
+
+        if (source === "Bus Stand") {
+          routes = [
+            { path: "Bus Stand → Hospital", time: 10, dist: 1000 },
+            { path: "Bus Stand → Main Road → Hospital", time: 20, dist: 2000 },
+          ];
+        } else if (source === "Home") {
+          routes = [
+            { path: "Home → Hospital", time: 20, dist: 1500 },
+            { path: "Home → Bypass → Hospital", time: 15, dist: 1200 },
+          ];
+        } else if (source === "College") {
+          routes = [
+            { path: "College → Hospital", time: 40, dist: 3000 },
+            { path: "College → Bypass → Hospital", time: 50, dist: 3500 },
+          ];
+        }
+
+        let bestRoute = routes.reduce((min, r) =>
+          r.time < min.time ? r : min,
+        );
+
+        distance = bestRoute.dist;
+        signalActivated = false;
+        isStopped = false;
+        signalPassed = false;
+
+        document.getElementById("result").innerHTML =
+          "🚑 Ambulance Started<br>" +
+          "🛣 Route: " +
+          bestRoute.path +
+          "<br>⏱ Time: " +
+          bestRoute.time +
+          " mins";
+
+        document.getElementById("diagram").innerHTML =
+          "📍 " + bestRoute.path + " 🏥";
+
+        resetSignals();
+        startMoving();
+      }
+
+      function startMoving() {
+        clearInterval(interval);
+
+        interval = setInterval(() => {
+          if (isStopped) return;
+
+          distance -= 100;
+
+          document.getElementById("result").innerHTML +=
+            "<br>➡ Distance Left: " + distance + " m";
+
+          // 🚦 Activate at 500m
+          if (distance <= 500 && !signalActivated) {
+            activateSignals();
+            signalActivated = true;
+            stopAmbulance();
+          }
+
+          // 🚦 Turn OFF after crossing
+          if (distance <= 400 && signalActivated && !signalPassed) {
+            deactivateSignals();
+            signalPassed = true;
+          }
+
+          // 🏥 Reached
+          if (distance <= 0) {
+            clearInterval(interval);
+            document.getElementById("result").innerHTML +=
+              "<br>🏥 Reached Hospital!";
+          }
+        }, 1000);
+      }
+
+      function activateSignals() {
+        document.getElementById("s1").classList.add("green");
+        document.getElementById("s2").classList.add("green");
+        document.getElementById("s3").classList.add("green");
+      }
+
+      function deactivateSignals() {
+        document.getElementById("s1").classList.remove("green");
+        document.getElementById("s2").classList.remove("green");
+        document.getElementById("s3").classList.remove("green");
+
+        document.getElementById("result").innerHTML +=
+          "<br>🚦 Signal turned RED again";
+      }
+
+      function resetSignals() {
+        document.getElementById("s1").classList.remove("green");
+        document.getElementById("s2").classList.remove("green");
+        document.getElementById("s3").classList.remove("green");
+      }
+
+      function stopAmbulance() {
+        isStopped = true;
+
+        document.getElementById("result").innerHTML +=
+          "<br>✋ Ambulance stopped at signal...";
+
+        setTimeout(() => {
+          isStopped = false;
+          document.getElementById("result").innerHTML +=
+            "<br>▶ Ambulance moving again...";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

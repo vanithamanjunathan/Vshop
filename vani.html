@@ -1,0 +1,2454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VShop — Women's Fashion</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Nunito:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --rose: #e91e8c;
+        --rose2: #ff6eb4;
+        --gold: #c9954c;
+        --dark: #1a0a14;
+        --surface: #2b0e21;
+        --card: #3a1230;
+        --text: #fdf0f7;
+        --muted: #c49ab8;
+        --border: rgba(233, 30, 140, 0.18);
+        --success: #00c875;
+        --white: #fff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Nunito", sans-serif;
+        background: var(--dark);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* BG */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 10%,
+            rgba(233, 30, 140, 0.12) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse at 80% 90%,
+            rgba(201, 149, 76, 0.1) 0%,
+            transparent 55%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* NAVBAR */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: rgba(26, 10, 20, 0.92);
+        backdrop-filter: blur(22px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        height: 68px;
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, var(--rose), var(--gold));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        white-space: nowrap;
+      }
+      .logo span {
+        font-style: italic;
+      }
+      .search-wrap {
+        flex: 1;
+        max-width: 460px;
+        position: relative;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 10px 16px 10px 42px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        color: var(--text);
+        font-size: 0.88rem;
+        outline: none;
+        transition: border 0.3s;
+      }
+      .search-wrap input::placeholder {
+        color: var(--muted);
+      }
+      .search-wrap input:focus {
+        border-color: var(--rose);
+      }
+      .search-wrap svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-left: auto;
+        align-items: center;
+      }
+      .nav-btn {
+        padding: 8px 18px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-family: "Nunito", sans-serif;
+        transition: all 0.25s;
+        white-space: nowrap;
+      }
+      .nav-btn:hover {
+        background: var(--rose);
+        border-color: var(--rose);
+      }
+      .nav-btn.cart-btn {
+        background: linear-gradient(135deg, var(--rose), #a0106a);
+        border: none;
+        position: relative;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--gold);
+        color: #fff;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 0.65rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      /* CATS */
+      .cats-bar {
+        display: flex;
+        gap: 0.6rem;
+        padding: 0.85rem 2.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-bottom: 1px solid var(--border);
+        background: rgba(26, 10, 20, 0.6);
+      }
+      .cats-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .cat {
+        padding: 7px 20px;
+        border-radius: 50px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-family: "Nunito", sans-serif;
+        cursor: pointer;
+        transition: all 0.25s;
+        white-space: nowrap;
+      }
+      .cat:hover,
+      .cat.active {
+        background: var(--rose);
+        border-color: var(--rose);
+        color: #fff;
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        min-height: 520px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-left {
+        padding: 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-left h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .hero-left h1 em {
+        font-style: italic;
+        color: var(--rose2);
+      }
+      .hero-left p {
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 420px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+      .btn-rose {
+        padding: 13px 32px;
+        border-radius: 50px;
+        background: linear-gradient(135deg, var(--rose), #a0106a);
+        border: none;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 8px 28px rgba(233, 30, 140, 0.4);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        font-family: "Nunito", sans-serif;
+      }
+      .btn-rose:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(233, 30, 140, 0.6);
+      }
+      .btn-ghost {
+        padding: 13px 32px;
+        border-radius: 50px;
+        background: transparent;
+        border: 1.5px solid var(--rose);
+        color: var(--rose);
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.25s;
+        font-family: "Nunito", sans-serif;
+      }
+      .btn-ghost:hover {
+        background: var(--rose);
+        color: #fff;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 2rem;
+        margin-top: 2.5rem;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat .num {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--rose2);
+      }
+      .stat .lbl {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .hero-right {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .hero-right::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to right, var(--dark) 0%, transparent 30%),
+          linear-gradient(to top, var(--dark) 0%, transparent 30%);
+      }
+      .hero-badge {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 3;
+        background: rgba(26, 10, 20, 0.85);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1rem 1.5rem;
+        text-align: center;
+      }
+      .hero-badge .off {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--rose);
+        font-weight: 700;
+      }
+      .hero-badge .lbl2 {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* OFFER STRIP */
+      .offer-strip {
+        background: linear-gradient(
+          90deg,
+          var(--rose),
+          #a0106a,
+          var(--gold),
+          var(--rose)
+        );
+        background-size: 200% 100%;
+        animation: shimmer 4s linear infinite;
+        padding: 0.5rem 0;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 200% 50%;
+        }
+      }
+
+      /* SECTION */
+      .section {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 2.5rem 2rem;
+      }
+      .sec-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.8rem;
+      }
+      .sec-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+      }
+      .sec-title span {
+        color: var(--rose);
+      }
+      .see-all {
+        font-size: 0.85rem;
+        color: var(--rose);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* CATEGORY CARDS ROW */
+      .cat-cards {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 0.5rem;
+      }
+      .cat-cards::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-card {
+        flex: 0 0 150px;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        height: 200px;
+        transition: transform 0.3s;
+      }
+      .cat-card:hover {
+        transform: translateY(-6px) scale(1.03);
+      }
+      .cat-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cat-card .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(26, 10, 20, 0.85) 40%,
+          transparent 80%
+        );
+        display: flex;
+        align-items: flex-end;
+        padding: 0.8rem;
+      }
+      .cat-card .overlay span {
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* PRODUCTS GRID */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 1.4rem;
+      }
+
+      /* PRODUCT CARD */
+      .prod-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        position: relative;
+      }
+      .prod-card:hover {
+        transform: translateY(-7px) rotateX(2deg);
+        box-shadow: 0 18px 48px rgba(233, 30, 140, 0.25);
+      }
+      .prod-img-wrap {
+        position: relative;
+        height: 240px;
+        overflow: hidden;
+      }
+      .prod-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .prod-card:hover .prod-img-wrap img {
+        transform: scale(1.07);
+      }
+      .prod-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        z-index: 2;
+      }
+      .badge-sale {
+        background: var(--rose);
+        color: #fff;
+      }
+      .badge-new {
+        background: var(--gold);
+        color: #fff;
+      }
+      .badge-hot {
+        background: #ff3d00;
+        color: #fff;
+      }
+      .wish-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        border: none;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        transition: all 0.3s;
+        color: #fff;
+      }
+      .wish-btn:hover,
+      .wish-btn.wishlisted {
+        background: rgba(233, 30, 140, 0.7);
+      }
+      .prod-info {
+        padding: 1rem;
+      }
+      .prod-brand {
+        font-size: 0.72rem;
+        color: var(--rose2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .prod-name {
+        font-size: 0.92rem;
+        font-weight: 500;
+        margin-top: 2px;
+        line-height: 1.4;
+      }
+      .prod-rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 5px;
+      }
+      .stars {
+        color: #ffd700;
+        font-size: 0.78rem;
+      }
+      .rev-cnt {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .price-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 7px;
+      }
+      .price-now {
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .price-was {
+        font-size: 0.82rem;
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .disc {
+        font-size: 0.72rem;
+        background: rgba(0, 200, 117, 0.12);
+        color: var(--success);
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      .add-btn {
+        width: 100%;
+        margin-top: 0.75rem;
+        padding: 9px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--rose), #a0106a);
+        border: none;
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Nunito", sans-serif;
+        transition: opacity 0.2s;
+      }
+      .add-btn:hover {
+        opacity: 0.85;
+      }
+
+      /* PRODUCT DETAIL MODAL */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.82);
+        backdrop-filter: blur(12px);
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        max-width: 920px;
+        width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        animation: fadeUp 0.3s ease;
+        position: relative;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .m-img-col {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .m-main-img {
+        border-radius: 18px;
+        overflow: hidden;
+        height: 320px;
+      }
+      .m-main-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .m-thumbs {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+      .m-thumb {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border 0.2s;
+      }
+      .m-thumb:hover,
+      .m-thumb.active {
+        border-color: var(--rose);
+      }
+      .m-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .m-info-col {
+        padding: 1.5rem 1.5rem 1.5rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        border-left: 1px solid var(--border);
+      }
+      .m-brand {
+        font-size: 0.75rem;
+        color: var(--rose2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .m-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .m-rating {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.9rem;
+      }
+      .m-price {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .m-price .big {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: var(--rose);
+      }
+      .m-price .og {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .m-desc {
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .m-label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+      .size-opts {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .sz {
+        padding: 6px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: "Nunito", sans-serif;
+      }
+      .sz:hover,
+      .sz.active {
+        background: var(--rose);
+        border-color: var(--rose);
+      }
+      .color-dots {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .cdot {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border 0.2s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      }
+      .cdot:hover,
+      .cdot.active {
+        border-color: #fff;
+      }
+      .qty-row {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .qty-btn {
+        width: 32px;
+        height: 32px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 1.1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .del-box {
+        background: rgba(0, 200, 117, 0.08);
+        border: 1px solid rgba(0, 200, 117, 0.2);
+        border-radius: 12px;
+        padding: 0.8rem 1rem;
+        font-size: 0.83rem;
+        color: var(--success);
+      }
+      .m-actions {
+        display: flex;
+        gap: 0.7rem;
+        margin-top: auto;
+      }
+      .m-actions .add-btn {
+        flex: 1;
+        padding: 12px;
+      }
+      .btn-buy {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        background: transparent;
+        border: 1.5px solid var(--rose);
+        color: var(--rose);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Nunito", sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-buy:hover {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      /* FEATURES STRIP */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 0 2rem 2rem;
+      }
+      .feat {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.2rem;
+        text-align: center;
+      }
+      .feat .icon {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+      .feat h4 {
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .feat p {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      /* PAYMENT MODAL */
+      .pay-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(18px);
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .pay-overlay.open {
+        display: flex;
+      }
+      .pay-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        width: 100%;
+        max-width: 500px;
+        padding: 2rem;
+        animation: fadeUp 0.3s ease;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .pay-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        margin-bottom: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .order-sum {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 1.4rem;
+      }
+      .o-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.87rem;
+        padding: 4px 0;
+        align-items: center;
+      }
+      .o-row.total {
+        border-top: 1px solid var(--border);
+        margin-top: 7px;
+        padding-top: 9px;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .pay-tabs {
+        display: flex;
+        gap: 0.4rem;
+        margin-bottom: 1.4rem;
+        flex-wrap: wrap;
+      }
+      .ptab {
+        flex: 1;
+        min-width: 80px;
+        padding: 9px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.25s;
+        text-align: center;
+        font-family: "Nunito", sans-serif;
+      }
+      .ptab:hover,
+      .ptab.active {
+        background: var(--rose);
+        border-color: var(--rose);
+        color: #fff;
+      }
+      .psec {
+        display: none;
+      }
+      .psec.active {
+        display: block;
+      }
+      .fg {
+        margin-bottom: 0.9rem;
+      }
+      .fg label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+      .fg input,
+      .fg select {
+        width: 100%;
+        padding: 10px 13px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-size: 0.88rem;
+        outline: none;
+        transition: border 0.25s;
+        font-family: "Nunito", sans-serif;
+      }
+      .fg input:focus,
+      .fg select:focus {
+        border-color: var(--rose);
+      }
+      .fg select option {
+        background: var(--card);
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+      .upi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+      .upi-opt {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        cursor: pointer;
+        transition: all 0.25s;
+        font-size: 0.85rem;
+      }
+      .upi-opt:hover,
+      .upi-opt.picked {
+        border-color: var(--rose);
+        background: rgba(233, 30, 140, 0.1);
+      }
+      .upi-opt img {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        object-fit: contain;
+      }
+      .cod-card {
+        background: rgba(0, 200, 117, 0.08);
+        border: 1px solid rgba(0, 200, 117, 0.25);
+        border-radius: 14px;
+        padding: 1rem;
+        font-size: 0.87rem;
+        color: var(--success);
+        line-height: 1.6;
+      }
+      .pay-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--rose), #a0106a);
+        border: none;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 1rem;
+        box-shadow: 0 8px 28px rgba(233, 30, 140, 0.4);
+        font-family: "Nunito", sans-serif;
+        transition: transform 0.2s;
+      }
+      .pay-btn:hover {
+        transform: translateY(-2px);
+      }
+      .ssl {
+        text-align: center;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-top: 0.7rem;
+      }
+      .cancel-link {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        margin-top: 0.6rem;
+        font-size: 0.82rem;
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* SUCCESS */
+      .success-wrap {
+        display: none;
+        text-align: center;
+        padding: 1rem;
+      }
+      .success-wrap.show {
+        display: block;
+      }
+      .s-icon {
+        font-size: 3.5rem;
+        animation: pop 0.5s ease;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+        }
+        80% {
+          transform: scale(1.15);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .s-wrap-inner {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1rem;
+        margin-top: 1rem;
+        font-size: 0.88rem;
+      }
+
+      /* CART SIDEBAR */
+      .cart-side {
+        position: fixed;
+        right: -420px;
+        top: 0;
+        height: 100vh;
+        width: 400px;
+        background: var(--card);
+        border-left: 1px solid var(--border);
+        z-index: 600;
+        transition: right 0.35s;
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-side.open {
+        right: 0;
+      }
+      .cart-hdr {
+        padding: 1.4rem 1.4rem 1rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .cart-hdr h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+      }
+      .close-cart {
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1.2rem;
+      }
+      .cart-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .ci {
+        display: flex;
+        gap: 0.9rem;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 0.75rem;
+        align-items: flex-start;
+      }
+      .ci-img {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .ci-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ci-info {
+        flex: 1;
+      }
+      .ci-info h5 {
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .ci-info p {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .ci-price {
+        font-weight: 700;
+        color: var(--rose);
+        margin-top: 4px;
+        font-size: 0.9rem;
+      }
+      .remove-ci {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .cart-ftr {
+        padding: 1.4rem;
+        border-top: 1px solid var(--border);
+      }
+      .cart-total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      .empty-msg {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        color: var(--muted);
+        text-align: center;
+      }
+      .empty-icon {
+        font-size: 3rem;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        z-index: 9999;
+        background: var(--card);
+        border: 1px solid var(--rose);
+        border-radius: 50px;
+        padding: 11px 24px;
+        font-size: 0.88rem;
+        transition: transform 0.3s;
+        white-space: nowrap;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 2rem 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .ft-col h4 {
+        font-family: "Playfair Display", serif;
+        margin-bottom: 0.8rem;
+        font-size: 1rem;
+      }
+      .ft-col p,
+      .ft-col a {
+        font-size: 0.82rem;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 0.3rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .ft-col a:hover {
+        color: var(--rose);
+      }
+      .ft-bottom {
+        text-align: center;
+        padding: 1rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-right {
+          height: 280px;
+        }
+        .modal {
+          grid-template-columns: 1fr;
+        }
+        .m-info-col {
+          border-left: none;
+          border-top: 1px solid var(--border);
+          padding: 1.2rem;
+        }
+        nav {
+          padding: 0 1rem;
+        }
+        .search-wrap {
+          max-width: none;
+        }
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-btn:not(.cart-btn) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- OFFER STRIP -->
+    <div class="offer-strip">
+      🌸 MEGA WOMEN'S SALE — UP TO 70% OFF | FREE DELIVERY above ₹499 | Use
+      code: VSHOP20 🌸
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+      <div class="logo">V<span>shop</span></div>
+      <div class="search-wrap">
+        <svg
+          width="15"
+          height="15"
+          fill="none"
+          stroke="#c49ab8"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="text"
+          placeholder="Search sarees, kurtis, tops, leggings…"
+          oninput="searchProds(this.value)"
+        />
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="toast('Wishlist saved! ❤️')">
+          ♥ Wishlist
+        </button>
+        <button class="nav-btn" onclick="toast('Login coming soon!')">
+          👤 Login
+        </button>
+        <button class="nav-btn cart-btn" onclick="toggleCart()">
+          🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- CATEGORIES BAR -->
+    <div class="cats-bar">
+      <button class="cat active" onclick="filterCat('all', this)">All</button>
+      <button class="cat" onclick="filterCat('saree', this)">🥻 Sarees</button>
+      <button class="cat" onclick="filterCat('kurti', this)">👘 Kurtis</button>
+      <button class="cat" onclick="filterCat('top', this)">👚 Tops</button>
+      <button class="cat" onclick="filterCat('pant', this)">
+        👖 Pants & Palazzos
+      </button>
+      <button class="cat" onclick="filterCat('legging', this)">
+        🩱 Leggings
+      </button>
+      <button class="cat" onclick="filterCat('innerwear', this)">
+        🌸 Innerwear
+      </button>
+      <button class="cat" onclick="filterCat('dress', this)">👗 Dresses</button>
+      <button class="cat" onclick="filterCat('dupatta', this)">
+        🧣 Dupattas
+      </button>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <h1>Wear Your<br /><em>Story,</em><br />Own the Room.</h1>
+        <p>
+          India's finest women's fashion — ethnic elegance, western chic, and
+          everything in between. Shop thousands of styles starting ₹199.
+        </p>
+        <div class="hero-btns">
+          <button
+            class="btn-rose"
+            onclick="
+              document
+                .getElementById('main-products')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Shop Now
+          </button>
+          <button class="btn-ghost">New Arrivals</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">2M+</div>
+            <div class="lbl">Happy Shoppers</div>
+          </div>
+          <div class="stat">
+            <div class="num">50K+</div>
+            <div class="lbl">Products</div>
+          </div>
+          <div class="stat">
+            <div class="num">4.8★</div>
+            <div class="lbl">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=700&q=80"
+          alt="Women fashion"
+        />
+        <div class="hero-badge">
+          <div class="off">70% OFF</div>
+          <div class="lbl2">On Ethnic Wear</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP BY CATEGORY -->
+    <div class="section">
+      <div class="sec-hdr">
+        <div class="sec-title">Shop by <span>Category</span></div>
+      </div>
+      <div class="cat-cards">
+        <div class="cat-card" onclick="filterCat('saree', null)">
+          <img
+            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80"
+            alt="Sarees"
+          />
+          <div class="overlay"><span>Sarees</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('kurti', null)">
+          <img
+            src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=300&q=80"
+            alt="Kurtis"
+          />
+          <div class="overlay"><span>Kurtis</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('top', null)">
+          <img
+            src="https://images.unsplash.com/photo-1551163943-3f7253a97855?w=300&q=80"
+            alt="Tops"
+          />
+          <div class="overlay"><span>Tops</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('pant', null)">
+          <img
+            src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=300&q=80"
+            alt="Pants"
+          />
+          <div class="overlay"><span>Pants</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('legging', null)">
+          <img
+            src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=300&q=80"
+            alt="Leggings"
+          />
+          <div class="overlay"><span>Leggings</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('dress', null)">
+          <img
+            src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80"
+            alt="Dresses"
+          />
+          <div class="overlay"><span>Dresses</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('innerwear', null)">
+          <img
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4b4ee7?w=300&q=80"
+            alt="Innerwear"
+          />
+          <div class="overlay"><span>Innerwear</span></div>
+        </div>
+        <div class="cat-card" onclick="filterCat('dupatta', null)">
+          <img
+            src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=300&q=80"
+            alt="Dupattas"
+          />
+          <div class="overlay"><span>Dupattas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="section" id="main-products">
+      <div class="sec-hdr">
+        <div class="sec-title" id="gridTitle">All <span>Products</span></div>
+        <button class="see-all" onclick="filterCat('all', null)">
+          See all →
+        </button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features">
+      <div class="feat">
+        <div class="icon">🚚</div>
+        <h4>Free Delivery</h4>
+        <p>On orders above ₹499</p>
+      </div>
+      <div class="feat">
+        <div class="icon">↩️</div>
+        <h4>Easy Returns</h4>
+        <p>7-day hassle-free returns</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🔒</div>
+        <h4>Secure Payment</h4>
+        <p>256-bit SSL encryption</p>
+      </div>
+      <div class="feat">
+        <div class="icon">💬</div>
+        <h4>24/7 Support</h4>
+        <p>Always here to help you</p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-col">
+        <h4>VShop</h4>
+        <p>
+          India's premier women's fashion destination. Ethnic, western, and
+          fusion — all under one roof.
+        </p>
+      </div>
+      <div class="ft-col">
+        <h4>Categories</h4>
+        <a>Sarees</a><a>Kurtis</a><a>Tops</a><a>Dresses</a><a>Leggings</a>
+      </div>
+      <div class="ft-col">
+        <h4>Help</h4>
+        <a>Track Order</a><a>Returns</a><a>Size Guide</a><a>Contact Us</a>
+      </div>
+      <div class="ft-col">
+        <h4>Follow Us</h4>
+        <a>📸 Instagram</a><a>📘 Facebook</a><a>▶️ YouTube</a>
+      </div>
+    </footer>
+    <div class="ft-bottom">
+      © 2025 VShop. All rights reserved. Made with ❤️ for Indian women.
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="prodModal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeProdModal()">✕</button>
+        <div class="m-img-col">
+          <div class="m-main-img"><img id="mMainImg" src="" alt="" /></div>
+          <div class="m-thumbs" id="mThumbs"></div>
+        </div>
+        <div class="m-info-col">
+          <div class="m-brand" id="mBrand"></div>
+          <div class="m-name" id="mName"></div>
+          <div class="m-rating">
+            <span class="stars" id="mStars"></span>
+            <span id="mRatingNum" style="font-size: 0.88rem"></span>
+            <span
+              style="font-size: 0.78rem; color: var(--muted)"
+              id="mRevs"
+            ></span>
+          </div>
+          <div class="m-price">
+            <span class="big" id="mPrice"></span>
+            <span class="og" id="mOrig"></span>
+            <span class="disc" id="mDisc"></span>
+          </div>
+          <div class="m-desc" id="mDesc"></div>
+          <div>
+            <div class="m-label">Size</div>
+            <div class="size-opts" id="mSizes"></div>
+          </div>
+          <div>
+            <div class="m-label">Color</div>
+            <div class="color-dots" id="mColors"></div>
+          </div>
+          <div>
+            <div class="m-label">Quantity</div>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span id="qtyDisplay" style="font-size: 1rem; font-weight: 600"
+                >1</span
+              >
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="del-box">
+            🚚 <strong>Free delivery</strong> · Estimated 2–4 business days
+          </div>
+          <div class="m-actions">
+            <button class="add-btn" onclick="addFromModal()">
+              🛒 Add to Cart
+            </button>
+            <button class="btn-buy" onclick="buyNow()">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="pay-overlay" id="payOverlay">
+      <div class="pay-box">
+        <div id="payForm">
+          <div class="pay-title">🔒 Secure Checkout</div>
+          <div class="order-sum" id="orderSummary"></div>
+          <div class="pay-tabs">
+            <button class="ptab active" onclick="switchPay('card', this)">
+              💳 Card
+            </button>
+            <button class="ptab" onclick="switchPay('upi', this)">
+              📱 UPI
+            </button>
+            <button class="ptab" onclick="switchPay('nb', this)">
+              🏦 Net Banking
+            </button>
+            <button class="ptab" onclick="switchPay('cod', this)">
+              💰 COD
+            </button>
+          </div>
+
+          <!-- CARD -->
+          <div class="psec active" id="psec-card">
+            <div class="fg">
+              <label>Card Number</label
+              ><input
+                type="text"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                oninput="fmtCard(this)"
+              />
+            </div>
+            <div class="fg">
+              <label>Name on Card</label
+              ><input type="text" placeholder="Full Name" />
+            </div>
+            <div class="two-col">
+              <div class="fg">
+                <label>Expiry</label
+                ><input
+                  type="text"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  oninput="fmtExp(this)"
+                />
+              </div>
+              <div class="fg">
+                <label>CVV</label
+                ><input type="password" placeholder="•••" maxlength="3" />
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI -->
+          <div class="psec" id="psec-upi">
+            <div class="upi-grid">
+              <div class="upi-opt" onclick="pickUpi(this)">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/PhonePe_Logo.png/100px-PhonePe_Logo.png"
+                  alt="PhonePe"
+                />PhonePe
+              </div>
+              <div class="upi-opt" onclick="pickUpi(this)">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/100px-Google_Pay_Logo.svg.png"
+                  alt="GPay"
+                />Google Pay
+              </div>
+              <div class="upi-opt" onclick="pickUpi(this)">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/100px-Paytm_Logo_%28standalone%29.svg.png"
+                  alt="Paytm"
+                />Paytm
+              </div>
+              <div class="upi-opt" onclick="pickUpi(this)">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/100px-UPI-Logo-vector.svg.png"
+                  alt="BHIM"
+                />BHIM UPI
+              </div>
+            </div>
+            <div class="fg" style="margin-top: 1rem">
+              <label>Or enter UPI ID</label
+              ><input type="text" placeholder="yourname@upi" />
+            </div>
+          </div>
+
+          <!-- NET BANKING -->
+          <div class="psec" id="psec-nb">
+            <div class="fg">
+              <label>Select Bank</label>
+              <select>
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Kotak Mahindra Bank</option>
+                <option>Punjab National Bank</option>
+                <option>Bank of Baroda</option>
+                <option>Canara Bank</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Customer ID / Username</label
+              ><input type="text" placeholder="Enter your Customer ID" />
+            </div>
+          </div>
+
+          <!-- COD -->
+          <div class="psec" id="psec-cod">
+            <div class="cod-card">
+              ✅ Cash on Delivery available!<br /><br />Pay ₹<strong
+                id="codTotal"
+                >0</strong
+              >
+              when your order arrives at your doorstep.<br /><br />⚠️ A handling
+              fee of ₹29 applies for COD orders.
+            </div>
+          </div>
+
+          <div
+            style="
+              border-top: 1px solid var(--border);
+              margin-top: 1rem;
+              padding-top: 1rem;
+            "
+          >
+            <div class="fg">
+              <label>Full Name</label
+              ><input type="text" placeholder="Your full name" />
+            </div>
+            <div class="fg">
+              <label>Mobile Number</label
+              ><input
+                type="text"
+                placeholder="+91 98765 43210"
+                maxlength="14"
+              />
+            </div>
+            <div class="fg">
+              <label>Delivery Address</label
+              ><input type="text" placeholder="House no., Street, Area" />
+            </div>
+            <div class="two-col">
+              <div class="fg">
+                <label>City</label><input type="text" placeholder="City" />
+              </div>
+              <div class="fg">
+                <label>PIN Code</label
+                ><input type="text" placeholder="600001" maxlength="6" />
+              </div>
+            </div>
+          </div>
+
+          <button class="pay-btn" onclick="processOrder()">
+            <span id="payBtnLbl">Pay Now</span>
+          </button>
+          <div class="ssl">🔐 SSL Secured · PCI DSS Compliant · 100% Safe</div>
+          <button class="cancel-link" onclick="closePay()">
+            ✕ Cancel & go back
+          </button>
+        </div>
+
+        <div class="success-wrap" id="successWrap">
+          <div class="s-icon">🎉</div>
+          <h3
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              color: var(--success);
+              font-size: 1.4rem;
+              margin-top: 0.5rem;
+            "
+          >
+            Order Confirmed!
+          </h3>
+          <p
+            style="color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem"
+          >
+            Thank you for shopping with VShop!
+          </p>
+          <div class="s-wrap-inner">
+            <p>
+              Order ID:
+              <strong style="color: var(--rose)" id="orderId"></strong>
+            </p>
+            <p style="margin-top: 0.4rem">
+              📦 Expected delivery in
+              <strong style="color: var(--success)">2–4 business days</strong>
+            </p>
+            <p
+              style="margin-top: 0.4rem; color: var(--muted); font-size: 0.8rem"
+            >
+              SMS & email confirmation sent
+            </p>
+          </div>
+          <button
+            class="pay-btn"
+            style="margin-top: 1.5rem"
+            onclick="closePay()"
+          >
+            Continue Shopping 🛍️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-side" id="cartSide">
+      <div class="cart-hdr">
+        <h3>My Cart (<span id="cartCount">0</span>)</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-list" id="cartList">
+        <div class="empty-msg">
+          <div class="empty-icon">👜</div>
+          <p>Your cart is empty</p>
+          <button
+            class="btn-rose"
+            style="padding: 9px 22px; font-size: 0.85rem"
+            onclick="toggleCart()"
+          >
+            Start Shopping
+          </button>
+        </div>
+      </div>
+      <div class="cart-ftr" id="cartFtr" style="display: none">
+        <div class="cart-total-row">
+          <span>Total</span
+          ><span id="cartTotalAmt" style="color: var(--rose)">₹0</span>
+        </div>
+        <button
+          class="btn-rose"
+          style="width: 100%"
+          onclick="
+            toggleCart();
+            openPay();
+          "
+        >
+          Proceed to Checkout →
+        </button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toastEl"></div>
+
+    <script>
+      const products = [
+        // SAREES
+        {
+          id: 1,
+          name: "Banarasi Silk Saree with Zari Border",
+          brand: "FabIndia",
+          cat: "saree",
+          price: 1299,
+          orig: 3499,
+          rating: 4.6,
+          reviews: 2341,
+          badge: "sale",
+          desc: "Luxurious Banarasi silk saree with intricate zari weaving and rich golden border. Perfect for weddings and festive occasions.",
+          sizes: ["Free Size"],
+          colors: ["#8b0057", "#1a0080", "#c9954c", "#006400"],
+          imgs: [
+            "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
+            "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+            "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80",
+          ],
+        },
+        {
+          id: 2,
+          name: "Kanjivaram Silk Saree",
+          brand: "Sundari Silks",
+          cat: "saree",
+          price: 2499,
+          orig: 5999,
+          rating: 4.8,
+          reviews: 892,
+          badge: "new",
+          desc: "Authentic Kanjivaram silk saree with traditional temple border and rich colour palette. A timeless piece for every wardrobe.",
+          sizes: ["Free Size"],
+          colors: ["#8b0057", "#b8860b", "#006400", "#00008b"],
+          imgs: [
+            "https://images.unsplash.com/photo-1614958577064-5e36a96e9028?w=600&q=80",
+            "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
+          ],
+        },
+        {
+          id: 3,
+          name: "Chiffon Printed Saree",
+          brand: "Libas",
+          cat: "saree",
+          price: 699,
+          orig: 1799,
+          rating: 4.3,
+          reviews: 1450,
+          badge: "sale",
+          desc: "Light and flowy chiffon saree with beautiful floral print. Great for daily office wear and casual occasions.",
+          sizes: ["Free Size"],
+          colors: ["#ff69b4", "#e91e8c", "#9c27b0", "#2196f3"],
+          imgs: [
+            "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+            "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80",
+          ],
+        },
+
+        // KURTIS
+        {
+          id: 4,
+          name: "Anarkali Floral Kurti Set",
+          brand: "Biba",
+          cat: "kurti",
+          price: 799,
+          orig: 1999,
+          rating: 4.5,
+          reviews: 3210,
+          badge: "sale",
+          desc: "Gorgeous Anarkali kurti with matching palazzo and dupatta. Soft cotton fabric with vibrant floral print. Set of 3 pieces.",
+          sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+          colors: ["#e91e8c", "#ff9800", "#4caf50", "#2196f3"],
+          imgs: [
+            "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80",
+            "https://images.unsplash.com/photo-1594938298603-c8148c4b4ee7?w=600&q=80",
+          ],
+        },
+        {
+          id: 5,
+          name: "Straight Cut Embroidered Kurti",
+          brand: "W for Women",
+          cat: "kurti",
+          price: 599,
+          orig: 1299,
+          rating: 4.4,
+          reviews: 1876,
+          badge: "",
+          desc: "Elegant straight cut kurti with subtle embroidery on neckline. Pure cotton fabric, breathable and comfortable for all-day wear.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          colors: ["#e91e8c", "#fff", "#c9954c", "#1a0a14"],
+          imgs: [
+            "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80",
+            "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80",
+          ],
+        },
+        {
+          id: 6,
+          name: "A-Line Cotton Kurti",
+          brand: "Global Desi",
+          cat: "kurti",
+          price: 449,
+          orig: 999,
+          rating: 4.2,
+          reviews: 989,
+          badge: "hot",
+          desc: "Trendy A-line kurti in soft breathable cotton with vibrant block print. Perfect with leggings or jeans.",
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          colors: ["#ff5722", "#e91e8c", "#9c27b0", "#4caf50"],
+          imgs: [
+            "https://images.unsplash.com/photo-1594938298603-c8148c4b4ee7?w=600&q=80",
+            "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80",
+          ],
+        },
+
+        // TOPS
+        {
+          id: 7,
+          name: "Floral Puff Sleeve Top",
+          brand: "AND",
+          cat: "top",
+          price: 499,
+          orig: 1299,
+          rating: 4.4,
+          reviews: 2109,
+          badge: "new",
+          desc: "Romantic floral puff-sleeve top in breezy georgette fabric. Pairs perfectly with high-waist jeans or skirts.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          colors: ["#ff69b4", "#fff", "#e91e8c", "#4caf50"],
+          imgs: [
+            "https://images.unsplash.com/photo-1551163943-3f7253a97855?w=600&q=80",
+            "https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=600&q=80",
+          ],
+        },
+        {
+          id: 8,
+          name: "Striped Cotton Crop Top",
+          brand: "H&M",
+          cat: "top",
+          price: 349,
+          orig: 799,
+          rating: 4.3,
+          reviews: 3402,
+          badge: "sale",
+          desc: "Trendy striped cotton crop top. Breezy and comfortable for everyday casual styling. Machine washable.",
+          sizes: ["XS", "S", "M", "L"],
+          colors: ["#fff", "#1a0a14", "#e91e8c", "#c9954c"],
+          imgs: [
+            "https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=600&q=80",
+            "https://images.unsplash.com/photo-1551163943-3f7253a97855?w=600&q=80",
+          ],
+        },
+        {
+          id: 9,
+          name: "Embroidered Peasant Blouse",
+          brand: "Zara",
+          cat: "top",
+          price: 799,
+          orig: 1799,
+          rating: 4.6,
+          reviews: 567,
+          badge: "",
+          desc: "Boho-style embroidered peasant blouse with tassel tie detail. Light woven fabric perfect for casual and beach outings.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          colors: ["#fff", "#ffd700", "#e91e8c", "#ff5722"],
+          imgs: [
+            "https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=600&q=80",
+            "https://images.unsplash.com/photo-1551163943-3f7253a97855?w=600&q=80",
+          ],
+        },
+
+        // PANTS & PALAZZOS
+        {
+          id: 10,
+          name: "Wide Leg Palazzo Pants",
+          brand: "FabAlley",
+          cat: "pant",
+          price: 549,
+          orig: 1299,
+          rating: 4.5,
+          reviews: 1789,
+          badge: "sale",
+          desc: "Elegant wide-leg palazzo pants in flowy rayon fabric. High-waist design with contrast floral border at hem.",
+          sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+          colors: ["#e91e8c", "#1a0a14", "#fff", "#c9954c"],
+          imgs: [
+            "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80",
+            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+          ],
+        },
+        {
+          id: 11,
+          name: "Straight Fit Trouser",
+          brand: "Marks & Spencer",
+          cat: "pant",
+          price: 799,
+          orig: 1699,
+          rating: 4.4,
+          reviews: 987,
+          badge: "",
+          desc: "Classic straight-fit formal trouser in stretch fabric. Wrinkle-resistant, office-ready, and super comfortable.",
+          sizes: ["24", "26", "28", "30", "32", "34"],
+          colors: ["#1a0a14", "#808080", "#c9954c", "#fff"],
+          imgs: [
+            "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80",
+            "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80",
+          ],
+        },
+
+        // LEGGINGS
+        {
+          id: 12,
+          name: "High-Waist Cotton Legging",
+          brand: "Jockey",
+          cat: "legging",
+          price: 299,
+          orig: 699,
+          rating: 4.6,
+          reviews: 8921,
+          badge: "hot",
+          desc: "Premium 4-way stretch cotton legging with wide waistband and anti-roll technology. Perfect for yoga, gym, or everyday wear.",
+          sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"],
+          colors: ["#1a0a14", "#808080", "#e91e8c", "#c9954c"],
+          imgs: [
+            "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600&q=80",
+            "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80",
+          ],
+        },
+        {
+          id: 13,
+          name: "Printed Churidar Legging",
+          brand: "Enamor",
+          cat: "legging",
+          price: 249,
+          orig: 599,
+          rating: 4.3,
+          reviews: 4562,
+          badge: "sale",
+          desc: "Soft printed churidar legging in cotton blend. Comfortable elasticated waist, pairs beautifully with any kurti.",
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          colors: ["#e91e8c", "#c9954c", "#4caf50", "#9c27b0"],
+          imgs: [
+            "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600&q=80",
+            "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80",
+          ],
+        },
+
+        // INNERWEAR
+        {
+          id: 14,
+          name: "Cotton Padded T-Shirt Bra",
+          brand: "Jockey",
+          cat: "innerwear",
+          price: 399,
+          orig: 799,
+          rating: 4.7,
+          reviews: 12450,
+          badge: "hot",
+          desc: "Ultra-comfortable padded T-shirt bra with seamless cups and adjustable straps. 100% cotton lining for all-day comfort.",
+          sizes: ["30B", "32B", "34B", "36B", "32C", "34C", "36C", "34D"],
+          colors: ["#fff", "#1a0a14", "#e91e8c", "#f5deb3"],
+          imgs: [
+            "https://images.unsplash.com/photo-1594938298603-c8148c4b4ee7?w=600&q=80",
+            "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+          ],
+        },
+        {
+          id: 15,
+          name: "Pack of 5 Cotton Briefs",
+          brand: "Enamor",
+          cat: "innerwear",
+          price: 499,
+          orig: 999,
+          rating: 4.5,
+          reviews: 6789,
+          badge: "sale",
+          desc: "Super-soft 100% cotton briefs with wide waistband. Full coverage, anti-microbial finish, available in multicolor set of 5.",
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          colors: ["#fff", "#e91e8c", "#ffd700", "#4caf50", "#2196f3"],
+          imgs: [
+            "https://images.unsplash.com/photo-1594938298603-c8148c4b4ee7?w=600&q=80",
+          ],
+        },
+
+        // DRESSES
+        {
+          id: 16,
+          name: "Floral Midi Wrap Dress",
+          brand: "Vero Moda",
+          cat: "dress",
+          price: 999,
+          orig: 2499,
+          rating: 4.5,
+          reviews: 2341,
+          badge: "new",
+          desc: "Feminine floral midi wrap dress with adjustable tie waist. Lightweight woven fabric that moves beautifully.",
+          sizes: ["XS", "S", "M", "L", "XL"],
+          colors: ["#ff69b4", "#fff", "#c9954c", "#e91e8c"],
+          imgs: [
+            "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+            "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+          ],
+        },
+        {
+          id: 17,
+          name: "Off-Shoulder Bodycon Dress",
+          brand: "Miss Chase",
+          cat: "dress",
+          price: 799,
+          orig: 1799,
+          rating: 4.3,
+          reviews: 1230,
+          badge: "",
+          desc: "Stylish off-shoulder bodycon dress in stretch jersey fabric. Perfect for parties, dates, and evening outings.",
+          sizes: ["XS", "S", "M", "L"],
+          colors: ["#1a0a14", "#e91e8c", "#c9954c", "#fff"],
+          imgs: [
+            "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80",
+            "https://images.unsplash.com/photo-1551163943-3f7253a97855?w=600&q=80",
+          ],
+        },
+
+        // DUPATTAS
+        {
+          id: 18,
+          name: "Phulkari Embroidered Dupatta",
+          brand: "Craft India",
+          cat: "dupatta",
+          price: 399,
+          orig: 999,
+          rating: 4.7,
+          reviews: 445,
+          badge: "new",
+          desc: "Hand-embroidered Phulkari dupatta from Punjab. Vibrant thread work on georgette base, perfect to pair with any outfit.",
+          sizes: ["Free Size"],
+          colors: ["#ff5722", "#ffd700", "#e91e8c", "#4caf50"],
+          imgs: [
+            "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=600&q=80",
+            "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
+          ],
+        },
+      ];
+
+      let cart = [],
+        curProd = null,
+        curQty = 1;
+
+      function renderProducts(list) {
+        const grid = document.getElementById("productsGrid");
+        if (!list.length) {
+          grid.innerHTML =
+            '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:3rem;">No products found.</p>';
+          return;
+        }
+        grid.innerHTML = list
+          .map((p) => {
+            const disc = Math.round((1 - p.price / p.orig) * 100);
+            return `<div class="prod-card" onclick="openProd(${p.id})">
+      <div class="prod-img-wrap">
+        ${p.badge ? `<div class="prod-badge badge-${p.badge === "new" ? "new" : p.badge === "hot" ? "hot" : "sale"}">${p.badge.toUpperCase()}</div>` : ""}
+        <button class="wish-btn" onclick="event.stopPropagation();toggleWish(this)">♥</button>
+        <img src="${p.imgs[0]}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">${p.brand}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-rating"><span class="stars">${"★".repeat(Math.floor(p.rating))}${"☆".repeat(5 - Math.floor(p.rating))}</span><span class="rev-cnt">(${p.reviews.toLocaleString()})</span></div>
+        <div class="price-row"><span class="price-now">₹${p.price.toLocaleString()}</span><span class="price-was">₹${p.orig.toLocaleString()}</span><span class="disc">${disc}% OFF</span></div>
+        <button class="add-btn" onclick="event.stopPropagation();addCart(${p.id})">🛒 Add to Cart</button>
+      </div>
+    </div>`;
+          })
+          .join("");
+      }
+
+      function filterCat(cat, el) {
+        document
+          .querySelectorAll(".cat")
+          .forEach((c) => c.classList.remove("active"));
+        if (el) el.classList.add("active");
+        const titles = {
+          all: "All",
+          saree: "Sarees",
+          kurti: "Kurtis",
+          top: "Tops",
+          pant: "Pants & Palazzos",
+          legging: "Leggings",
+          innerwear: "Innerwear",
+          dress: "Dresses",
+          dupatta: "Dupattas",
+        };
+        const titleEl = document.getElementById("gridTitle");
+        const t = titles[cat] || cat;
+        titleEl.innerHTML = `${t.split(" ")[0]} <span>${t.split(" ").slice(1).join(" ") || ""}</span>`;
+        const list =
+          cat === "all" ? products : products.filter((p) => p.cat === cat);
+        renderProducts(list);
+        document
+          .getElementById("main-products")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function searchProds(q) {
+        const q2 = q.toLowerCase().trim();
+        if (!q2) {
+          renderProducts(products);
+          return;
+        }
+        renderProducts(
+          products.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q2) ||
+              p.brand.toLowerCase().includes(q2) ||
+              p.cat.toLowerCase().includes(q2) ||
+              p.desc.toLowerCase().includes(q2),
+          ),
+        );
+      }
+
+      function openProd(id) {
+        curProd = products.find((p) => p.id === id);
+        if (!curProd) return;
+        curQty = 1;
+        const p = curProd;
+        document.getElementById("mMainImg").src = p.imgs[0];
+        document.getElementById("mBrand").textContent = p.brand;
+        document.getElementById("mName").textContent = p.name;
+        document.getElementById("mStars").textContent =
+          "★".repeat(Math.floor(p.rating)) +
+          "☆".repeat(5 - Math.floor(p.rating));
+        document.getElementById("mRatingNum").textContent = p.rating;
+        document.getElementById("mRevs").textContent =
+          `(${p.reviews.toLocaleString()} reviews)`;
+        document.getElementById("mPrice").textContent =
+          "₹" + p.price.toLocaleString();
+        document.getElementById("mOrig").textContent =
+          "₹" + p.orig.toLocaleString();
+        document.getElementById("mDisc").textContent =
+          Math.round((1 - p.price / p.orig) * 100) + "% OFF";
+        document.getElementById("mDesc").textContent = p.desc;
+        document.getElementById("qtyDisplay").textContent = 1;
+        document.getElementById("mSizes").innerHTML = p.sizes
+          .map(
+            (s, i) =>
+              `<button class="sz${i === 0 ? " active" : ""}" onclick="pickSz(this)">${s}</button>`,
+          )
+          .join("");
+        document.getElementById("mColors").innerHTML = p.colors
+          .map(
+            (c, i) =>
+              `<div class="cdot${i === 0 ? " active" : ""}" style="background:${c};" onclick="pickColor(this)"></div>`,
+          )
+          .join("");
+        document.getElementById("mThumbs").innerHTML = p.imgs
+          .map(
+            (img, i) =>
+              `<div class="m-thumb${i === 0 ? " active" : ""}" onclick="switchImg(this,'${img}')"><img src="${img}" alt=""></div>`,
+          )
+          .join("");
+        document.getElementById("prodModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProdModal() {
+        document.getElementById("prodModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function pickSz(el) {
+        document
+          .querySelectorAll(".sz")
+          .forEach((s) => s.classList.remove("active"));
+        el.classList.add("active");
+      }
+      function pickColor(el) {
+        document
+          .querySelectorAll(".cdot")
+          .forEach((c) => c.classList.remove("active"));
+        el.classList.add("active");
+      }
+      function switchImg(el, src) {
+        document.getElementById("mMainImg").src = src;
+        document
+          .querySelectorAll(".m-thumb")
+          .forEach((t) => t.classList.remove("active"));
+        el.classList.add("active");
+      }
+      function changeQty(d) {
+        curQty = Math.max(1, curQty + d);
+        document.getElementById("qtyDisplay").textContent = curQty;
+      }
+
+      function addCart(id) {
+        const p = products.find((x) => x.id === id);
+        if (!p) return;
+        const ex = cart.find((c) => c.id === id);
+        if (ex) ex.qty++;
+        else cart.push({ ...p, qty: 1 });
+        updateCartUI();
+        toast("✓ " + p.name.substring(0, 25) + "… added!");
+      }
+
+      function addFromModal() {
+        if (!curProd) return;
+        const ex = cart.find((c) => c.id === curProd.id);
+        if (ex) ex.qty += curQty;
+        else cart.push({ ...curProd, qty: curQty });
+        updateCartUI();
+        toast("✓ Added to cart!");
+        closeProdModal();
+      }
+
+      function buyNow() {
+        addFromModal();
+        openPay();
+      }
+
+      function updateCartUI() {
+        const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
+        const count = cart.reduce((a, c) => a + c.qty, 0);
+        document.getElementById("cartBadge").textContent = count;
+        document.getElementById("cartCount").textContent = count;
+        document.getElementById("cartTotalAmt").textContent =
+          "₹" + total.toLocaleString();
+        const listEl = document.getElementById("cartList");
+        const ftrEl = document.getElementById("cartFtr");
+        if (!cart.length) {
+          listEl.innerHTML =
+            '<div class="empty-msg"><div class="empty-icon">👜</div><p>Your cart is empty</p><button class="btn-rose" style="padding:9px 22px;font-size:.85rem;" onclick="toggleCart()">Start Shopping</button></div>';
+          ftrEl.style.display = "none";
+        } else {
+          listEl.innerHTML = cart
+            .map(
+              (c) =>
+                `<div class="ci"><div class="ci-img"><img src="${c.imgs[0]}" alt="${c.name}" loading="lazy"></div><div class="ci-info"><h5>${c.name}</h5><p>${c.brand} · Qty: ${c.qty}</p><div class="ci-price">₹${(c.price * c.qty).toLocaleString()}</div></div><button class="remove-ci" onclick="removeCart(${c.id})">✕</button></div>`,
+            )
+            .join("");
+          ftrEl.style.display = "block";
+        }
+      }
+
+      function removeCart(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updateCartUI();
+      }
+      function toggleCart() {
+        document.getElementById("cartSide").classList.toggle("open");
+      }
+
+      function openPay() {
+        if (!cart.length) {
+          toast("Add items to cart first!");
+          return;
+        }
+        const subtotal = cart.reduce((a, c) => a + c.price * c.qty, 0);
+        const ship = subtotal >= 499 ? 0 : 49;
+        const total = subtotal + ship;
+        document.getElementById("codTotal").textContent =
+          total.toLocaleString();
+        document.getElementById("payBtnLbl").textContent =
+          "Pay ₹" + total.toLocaleString();
+        const sumEl = document.getElementById("orderSummary");
+        sumEl.innerHTML =
+          cart
+            .slice(0, 4)
+            .map(
+              (c) =>
+                `<div class="o-row"><span style="display:flex;align-items:center;gap:.4rem;"><img src="${c.imgs[0]}" style="width:28px;height:28px;border-radius:6px;object-fit:cover;">${c.name.substring(0, 22)}… ×${c.qty}</span><span>₹${(c.price * c.qty).toLocaleString()}</span></div>`,
+            )
+            .join("") +
+          (cart.length > 4
+            ? `<div class="o-row" style="color:var(--muted);font-size:.78rem;"><span>+${cart.length - 4} more</span></div>`
+            : "") +
+          `<div class="o-row"><span>Shipping</span><span style="color:${ship === 0 ? "var(--success)" : "inherit"}">${ship === 0 ? "FREE" : "₹" + ship}</span></div>` +
+          `<div class="o-row total"><span>Total Payable</span><span style="color:var(--rose);">₹${total.toLocaleString()}</span></div>`;
+        document.getElementById("successWrap").classList.remove("show");
+        document.getElementById("payForm").style.display = "block";
+        document.getElementById("payOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePay() {
+        document.getElementById("payOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function switchPay(tab, el) {
+        document
+          .querySelectorAll(".ptab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".psec")
+          .forEach((s) => s.classList.remove("active"));
+        if (el) el.classList.add("active");
+        document.getElementById("psec-" + tab).classList.add("active");
+      }
+      function pickUpi(el) {
+        document
+          .querySelectorAll(".upi-opt")
+          .forEach((u) => u.classList.remove("picked"));
+        el.classList.add("picked");
+      }
+      function fmtCard(i) {
+        let v = i.value.replace(/\D/g, "").substring(0, 16);
+        i.value = v.replace(/(.{4})/g, "$1 ").trim();
+      }
+      function fmtExp(i) {
+        let v = i.value.replace(/\D/g, "");
+        if (v.length >= 2) v = v.substring(0, 2) + "/" + v.substring(2, 4);
+        i.value = v;
+      }
+      function toggleWish(el) {
+        el.classList.toggle("wishlisted");
+        el.textContent = el.classList.contains("wishlisted") ? "❤️" : "♥";
+        toast(
+          el.classList.contains("wishlisted")
+            ? "❤️ Added to wishlist!"
+            : "Removed from wishlist",
+        );
+      }
+
+      function processOrder() {
+        const btn = document.querySelector(".pay-btn");
+        btn.textContent = "⏳ Processing…";
+        btn.disabled = true;
+        setTimeout(() => {
+          const id =
+            "VS" + Math.random().toString(36).substring(2, 10).toUpperCase();
+          document.getElementById("orderId").textContent = id;
+          document.getElementById("payForm").style.display = "none";
+          document.getElementById("successWrap").classList.add("show");
+          cart = [];
+          updateCartUI();
+          btn.textContent = "Pay Now";
+          btn.disabled = false;
+        }, 2200);
+      }
+
+      let toastTmr;
+      function toast(msg) {
+        const el = document.getElementById("toastEl");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTmr);
+        toastTmr = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      // Close modals on overlay click
+      document.getElementById("prodModal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("prodModal")) closeProdModal();
+      });
+      document.getElementById("payOverlay").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("payOverlay")) closePay();
+      });
+
+      renderProducts(products);
+    </script>
+  </body>
+</html>
